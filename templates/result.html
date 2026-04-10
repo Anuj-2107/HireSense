@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>HireSense Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="mesh-bg"></div>
+
+<div class="layout">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+      <h1 class="brand">HIRESENSE</h1>
+
+      <div class="score-card reveal">
+
+          <div class="score-circle" data-score="{{ score | int }}">
+              <div class="circle-container">
+                  <svg viewBox="0 0 120 120" style="transform: rotateZ(-90deg)">
+                      <circle cx="60" cy="60" r="54" class="bg-ring"/>
+                      <path d="M 60 6 A 54 54 0 0 1 114 60" class="segment segment-danger" data-range="0-25"/>
+                      <path d="M 114 60 A 54 54 0 0 1 60 114" class="segment segment-warning" data-range="25-50"/>
+                      <path d="M 60 114 A 54 54 0 0 1 6 60" class="segment segment-caution" data-range="50-75"/>
+                      <path d="M 6 60 A 54 54 0 0 1 60 6" class="segment segment-good" data-range="75-100"/>
+                      <circle cx="60" cy="60" r="54" class="progress-ring"/>
+                  </svg>
+                  <div class="score-number">0%</div>
+              </div>
+          </div>
+
+          <h3>Top Strengths</h3>
+          <div class="chips-grid">
+            {% for skill in matched_skills[:3] %}
+            <div class="chip positive">{{ skill }}</div>
+            {% endfor %}
+          </div>
+
+          <h3>Improvement Areas</h3>
+          <div class="chips-grid">
+            {% for skill in missing_skills[:1] %}
+            <div class="chip negative">{{ skill }}</div>
+            {% endfor %}
+          </div>
+
+          <button class="download-btn">Download Report</button>
+      </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+      <div class="panel-header">
+          <h1>Your Report</h1>
+          <button class="new-analysis-btn" onclick="window.location.href='{{ url_for('index') }}'">+ New Analysis</button>
+      </div>
+
+      <section class="card hero reveal">
+          <div>
+              <h4 class="role-label">Predicted Job Role</h4>
+              <h2>{{ predicted_role }}</h2>
+              <p>Strong cross-stack development capability with high role alignment.</p>
+              <span class="badge {% if role_prediction_confidence >= 70 %}positive{% elif role_prediction_confidence >= 50 %}warning{% else %}negative{% endif %}">
+                {% if role_prediction_confidence >= 70 %}High Confidence Match{% elif role_prediction_confidence >= 50 %}Medium Confidence Match{% else %}Low Confidence Match{% endif %}
+              </span>
+          </div>
+          <div class="mini-score">{{ role_prediction_confidence | int }}%</div>
+      </section>
+
+      <section class="card reveal">
+          <h3>Multi Job Role Eligibility</h3>
+          <p class="compare-note">Compared to your {{ predicted_role }} profile</p>
+          
+          {% for role_name, score_value in top_5_roles %}
+          <div class="role-row depth-row" style="--row-index:{{ loop.index0 }}">
+              <span class="role-name">{{ role_name }}</span>
+              <div class="depth-meter">
+                  <div class="depth-track">
+                      <div class="depth-fill" data-value="{{ score_value | int }}">
+                          <div class="depth-reflection"></div>
+                      </div>
+                  </div>
+              </div>
+              <span class="percentage">{{ score_value | int }}%</span>
+          </div>
+          {% endfor %}
+      </section>
+
+      <section class="card reveal ats-section">
+          <div class="ats-content">
+              <div class="ats-left">
+                  <h3>ATS Score Breakdown</h3>
+                  <p class="ats-description">This breakdown shows how your resume performs against modern Applicant Tracking Systems (ATS). It evaluates skill alignment, experience relevance, and AI-driven confidence scoring to determine how well your profile matches current job requirements.</p>
+              </div> 
+              
+              <div class="ats-right">
+                  <div class="pie-chart-editorial-wrapper">
+                      <svg class="pie-chart-editorial" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                          <defs>
+                              <linearGradient id="gradientSkill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                  <stop offset="0%" style="stop-color:#60A5FA;stop-opacity:1" />
+                                  <stop offset="50%" style="stop-color:#3B82F6;stop-opacity:1" />
+                                  <stop offset="100%" style="stop-color:#1E40AF;stop-opacity:1" />
+                              </linearGradient>
+                              <linearGradient id="gradientExperience" x1="0%" y1="0%" x2="100%" y2="100%">
+                                  <stop offset="0%" style="stop-color:#C4B5FD;stop-opacity:1" />
+                                  <stop offset="50%" style="stop-color:#A78BFA;stop-opacity:1" />
+                                  <stop offset="100%" style="stop-color:#6D28D9;stop-opacity:1" />
+                              </linearGradient>
+                              <linearGradient id="gradientConfidence" x1="0%" y1="0%" x2="100%" y2="100%">
+                                  <stop offset="0%" style="stop-color:#5EEAD4;stop-opacity:1" />
+                                  <stop offset="50%" style="stop-color:#2DD4BF;stop-opacity:1" />
+                                  <stop offset="100%" style="stop-color:#0D9488;stop-opacity:1" />
+                              </linearGradient>
+                              <radialGradient id="highlightSkill" cx="40%" cy="40%">
+                                  <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.4" />
+                                  <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+                              </radialGradient>
+                              <radialGradient id="highlightExperience" cx="40%" cy="40%">
+                                  <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.35" />
+                                  <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+                              </radialGradient>
+                              <radialGradient id="highlightConfidence" cx="40%" cy="40%">
+                                  <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.4" />
+                                  <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+                              </radialGradient>
+                              <filter id="shadow3D" x="-50%" y="-50%" width="200%" height="200%">
+                                  <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+                                  <feOffset dx="0" dy="6" result="offsetblur"/>
+                                  <feComponentTransfer>
+                                      <feFuncA type="linear" slope="0.3"/>
+                                  </feComponentTransfer>
+                                  <feMerge>
+                                      <feMergeNode/>
+                                      <feMergeNode in="SourceGraphic"/>
+                                  </feMerge>
+                              </filter>
+                          </defs>
+                          
+                          <circle cx="200" cy="200" r="145" fill="#F8FAFF" opacity="0.5"/>
+                          <circle cx="200" cy="200" r="142" fill="none" stroke="#E5E7EB" stroke-width="1" opacity="0.3"/>
+                          
+                          <g opacity="0.1">
+                              <path d="M 200 200 L 342 200 A 142 142 0 0 1 115 312 Z" fill="#000000"/>
+                              <path d="M 200 200 L 115 312 A 142 142 0 0 1 130 80 Z" fill="#000000"/>
+                              <path d="M 200 200 L 130 80 A 142 142 0 0 1 342 200 Z" fill="#000000"/>
+                          </g>
+                          
+                          <path class="pie-slice-clean slice-skill" d="M 200 200 L 340 200 A 140 140 0 0 1 113.8 310.3 Z" fill="url(#gradientSkill)" filter="url(#shadow3D)"/>
+                          <path class="pie-slice-highlight slice-skill-highlight" d="M 200 200 L 340 200 A 140 140 0 0 1 113.8 310.3 Z" fill="url(#highlightSkill)" opacity="0"/>
+                          
+                          <path class="pie-slice-clean slice-experience" d="M 200 200 L 113.8 310.3 A 140 140 0 0 1 127.9 80 Z" fill="url(#gradientExperience)" filter="url(#shadow3D)"/>
+                          <path class="pie-slice-highlight slice-experience-highlight" d="M 200 200 L 113.8 310.3 A 140 140 0 0 1 127.9 80 Z" fill="url(#highlightExperience)" opacity="0"/>
+                          
+                          <path class="pie-slice-clean slice-confidence" d="M 200 200 L 127.9 80 A 140 140 0 0 1 340 200 Z" fill="url(#gradientConfidence)" filter="url(#shadow3D)"/>
+                          <path class="pie-slice-highlight slice-confidence-highlight" d="M 200 200 L 127.9 80 A 140 140 0 0 1 340 200 Z" fill="url(#highlightConfidence)" opacity="0"/>
+                          
+                          <path class="pie-slice-clean slice-skill" d="M 200 200 L 340 200 A 140 140 0 0 1 113.8 310.3 Z" fill="url(#gradientSkill)"/>
+                          <path class="pie-slice-clean slice-experience" d="M 200 200 L 113.8 310.3 A 140 140 0 0 1 127.9 80 Z" fill="url(#gradientExperience)"/>
+                          <path class="pie-slice-clean slice-confidence" d="M 200 200 L 127.9 80 A 140 140 0 0 1 340 200 Z" fill="url(#gradientConfidence)"/>
+                          
+                          <text class="pie-percent-clean percent-skill" x="250" y="280">{{ (coverage * 0.36) | int }}%</text>
+                          <text class="pie-percent-clean percent-experience" x="95" y="180">{{ (relevance_score * 0.30) | int }}%</text>
+                          <text class="pie-percent-clean percent-confidence" x="230" y="130">{{ (confidence * 0.34) | int }}%</text>
+                          
+                          <text class="pie-label-clean label-skill" x="310" y="250">Skill Coverage</text>
+                          <text class="pie-label-clean label-experience" x="50" y="200">Experience<tspan x="50" dy="12">Relevance</tspan></text>
+                          <text class="pie-label-clean label-confidence" x="240" y="45">AI Confidence</text>
+                      </svg>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <section class="card reveal job-market-fit">
+          <h3>Job Market Fit</h3>
+          <p class="market-subtitle">In High Demand</p>
+          
+          <div class="market-grid">
+            {% if job_market and job_market.get('in_demand') %}
+              {% for skill in job_market.get('in_demand', [])[:5] %}
+              <div class="chip positive">{{ skill }}</div>
+              {% endfor %}
+            {% else %}
+              {% for skill in matched_skills[:5] %}
+              <div class="chip positive">{{ skill }}</div>
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          <h4 class="important-subtitle">Important in Market</h4>
+          <div class="market-grid important-grid">
+            {% if job_market and job_market.get('important') %}
+              {% for skill in job_market.get('important', [])[:3] %}
+              <div class="chip negative">{{ skill }}</div>
+              {% endfor %}
+            {% else %}
+              {% for skill in missing_skills[:3] %}
+              <div class="chip negative">{{ skill }}</div>
+              {% endfor %}
+            {% endif %}
+          </div>
+      </section>
+
+      <section class="cta reveal">
+          <h3>Your Dream Career Awaits</h3>
+          <button class="cta-btn" onclick="window.location.href='{{ url_for('interview') }}'">Train for Interview</button>
+          <button class="cta-btn linkedin" onclick="window.location.href='{{ url_for('linkedin_jobs') }}'">LinkedIn</button>
+      </section>
+
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

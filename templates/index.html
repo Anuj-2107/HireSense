@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HireSense</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f7f5ff;
+  color:#2b2b2b;
+  transition: all 0.3s ease;
+}
+
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* ================= BRAND SECTION ================= */
+.brand-section {
+  background: linear-gradient(135deg, #e7e5ff 0%, #e7e5ff 100%);
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.brand-title {
+  color: #0f0032;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  background: linear-gradient(135deg, #1E1B4B 0%, #2E1065 100%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px 48px 40px;
+  min-height:600px;
+}
+
+.hero-left {
+  flex: 1;
+  padding-right: 40px;
+}
+
+.hero h1{
+  color: #fff;
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.hero p{
+  color: #C4B5FD;
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+
+/* ================= UPLOAD RESUME SECTION ================= */
+.upload-section-bg {
+  background: #F3F4F6;
+  padding: 48px 0 32px 0;
+}
+
+.upload-box{
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(44, 34, 94, 0.08);
+  border: 2.5px dashed #7C3AED;
+  transition: border-color 0.3s, box-shadow 0.3s, color 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-width: 280px;
+  min-height: 100px;
+  border-radius: 12px;
+  padding: 20px;
+  color: #7C3AED;
+}
+
+.upload-box.active {
+  border-color: #10B981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 4px 24px rgba(44, 34, 94, 0.08);
+  color: #10B981;
+}
+
+.upload-box.active label {
+  color: #10B981;
+}
+
+.upload-box label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #7C3AED;
+  cursor: pointer;
+}
+
+/* ================= HOW IT WORKS TITLE STRIP ================= */
+.how-it-works-strip {
+  background: #1B1742;
+  padding: 32px 0 20px 0;
+  text-align: center;
+  border-top: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.how-it-works-strip h2 {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.how-it-works-strip .accent {
+  color: #C4B5FD;
+  font-weight: 600;
+}
+
+/* ================= 3 STEPS SECTION ================= */
+.steps-section-bg {
+  background: #EEF2FF;
+  padding: 48px 0 32px 0;
+}
+
+.step-card {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(44, 34, 94, 0.07);
+  border-radius: 12px;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.step-card:hover {
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.10), 0 8px 32px rgba(44, 34, 94, 0.13);
+  transform: translateY(-6px) scale(1.025);
+}
+
+.step-card h3 {
+  font-size: 1.3rem;
+  color: #1E1B4B;
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ================= STEP 1 PREMIUM ANIMATION ================= */
+
+.step1-container {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(44, 34, 94, 0.07);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  transition: box-shadow 0.25s, transform 0.25s;
+  min-height: 380px;
+}
+
+.step1-container:hover {
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.10), 0 8px 32px rgba(44, 34, 94, 0.13);
+  transform: translateY(-6px) scale(1.025);
+}
+
+.step1-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Animation Wrapper */
+.animation-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Step 1 Left - Text Content */
+.step1-left {
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step1-left h3 {
+  font-size: 1.3rem;
+  color: #1E1B4B;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+}
+
+.step1-left p {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Monitor */
+.monitor {
+  position: relative;
+  width: 300px;
+  z-index: 10;
+}
+
+.monitor-screen {
+  background: #1F2937;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.monitor-stand {
+  width: 80px;
+  height: 12px;
+  background: #374151;
+  margin: 0 auto;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* Step 1 Right - Animation Container */
+.step1-right {
+  flex: 0 0 60%;
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Upload Box */
+.upload-box {
+  height: 65px;
+  width: 100%;
+  border: 2px dashed #7C3AED;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  color: #7C3AED;
+  font-weight: 600;
+  font-size: 12px;
+  background: #F9FAFB;
+  position: relative;
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+.upload-box.active {
+  border-color: #10B981;
+  box-shadow: inset 0 0 15px rgba(16, 185, 129, 0.2);
+  color: #10B981;
+}
+
+.upload-box.active label {
+  color: #10B981;
+}
+
+.success-icon {
+  display: none;
+  margin-left: 10px;
+  font-size: 18px;
+  color: #10B981;
+}
+
+/* PDF File */
+.pdf-file {
+  position: absolute;
+  left: -120px;
+  top: 150px;
+  width: 100px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transform-origin: center;
+  z-index: 20;
+}
+
+.pdf-top {
+  background: #EF4444;
+  color: white;
+  padding: 6px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 12px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.pdf-body {
+  padding: 10px 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #374151;
+}
+
+/* ================= STEP 2 ANIMATION ================= */
+
+/* Step 2 Container */
+.step2-container {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(44, 34, 94, 0.07);
+  border-radius: 12px;
+  padding: 40px 60px;
+  box-sizing: border-box;
+  transition: box-shadow 0.25s, transform 0.25s;
+  min-height: 360px;
+  overflow: visible;
+}
+
+.step2-container:hover {
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.10), 0 8px 32px rgba(44, 34, 94, 0.13);
+  transform: translateY(-6px) scale(1.025);
+}
+
+.step2-left {
+  flex: 0 0 55%;
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9f7ff;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+.step2-right {
+  flex: 0 0 45%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step2-right h3 {
+  font-size: 1.3rem;
+  color: #1E1B4B;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+}
+
+.step2-right p {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Printer Animation Section */
+.analysis-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Resume Styles */
+.resume {
+  width: 200px;
+  height: 260px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e5e7eb;
+  padding: 14px;
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  font-size: 9px;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.resume.output {
+  top: auto;
+  bottom: 0;
+  opacity: 0;
+  transform: translateY(0);
+  z-index: 15;
+  position: absolute;
+}
+
+/* Resume Header */
+.resume-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.resume-name {
+  font-weight: 700;
+  font-size: 11px;
+  color: #1E1B4B;
+  margin-bottom: 2px;
+}
+
+.resume-title {
+  font-size: 8px;
+  color: #7C3AED;
+  font-weight: 600;
+}
+
+/* Resume Divider */
+.resume-divider {
+  height: 1px;
+  background: #d1d5db;
+  margin-bottom: 8px;
+}
+
+/* Resume Body */
+.resume-body {
+  display: flex;
+  gap: 8px;
+  height: 180px;
+}
+
+.resume-left {
+  flex: 0 0 35%;
+  border-right: 1px solid #e5e7eb;
+  padding-right: 6px;
+}
+
+.resume-right {
+  flex: 0 0 65%;
+  padding-left: 6px;
+}
+
+/* Section Title */
+.resume-section-title {
+  font-weight: 700;
+  font-size: 9px;
+  color: #1E1B4B;
+  margin-top: 6px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Skills */
+.skill-item {
+  margin-bottom: 5px;
+}
+
+.skill-label {
+  font-size: 8px;
+  color: #4b5563;
+  margin-bottom: 1px;
+  font-weight: 600;
+}
+
+.skill-bar {
+  height: 3px;
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+/* Contact */
+.contact-line {
+  font-size: 8px;
+  color: #6b7280;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+/* Resume Lines (for text simulation) */
+.resume-text-line {
+  height: 3px;
+  background: #d1d5db;
+  margin-bottom: 3px;
+  border-radius: 2px;
+}
+
+.resume-text-line.short {
+  width: 70%;
+}
+
+/* Resume Job Title */
+.resume-job {
+  font-weight: 700;
+  font-size: 8px;
+  color: #1E1B4B;
+  margin-bottom: 1px;
+}
+
+.resume-company {
+  font-size: 7px;
+  color: #7C3AED;
+  margin-bottom: 3px;
+}
+
+/* Old lines for backward compatibility */
+.resume-lines {
+  height: 6px;
+  background: #d1d5db;
+  margin-bottom: 8px;
+  border-radius: 3px;
+}
+
+.resume-lines.short {
+  width: 70%;
+}
+
+.resume-lines.highlight {
+  background: #C4B5FD;
+}
+
+/* Highlight styles for output resume */
+.highlight-text {
+  background: #F3E8FF;
+  padding: 1px 3px;
+  border-radius: 2px;
+  color: #6d28d9 !important;
+}
+
+.highlight-bar {
+  opacity: 1 !important;
+}
+
+/* Match Score */
+.match-score {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7C3AED;
+  margin-top: 6px;
+}
+
+/* Stamp */
+.stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 10px;
+  font-weight: bold;
+  color: #7C3AED;
+  transform: translate(-50%, -50%) rotate(-5deg) scale(0.7);
+  opacity: 0;
+  border: 1.5px solid #7C3AED;
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transform-origin: center;
+}
+
+/* Printer Design */
+.printer {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.printer-top {
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(to bottom, #3a3a3a, #2B2B2B);
+  border-radius: 6px 6px 0 0;
+}
+
+.printer-slot {
+  width: 220px;
+  height: 18px;
+  background: linear-gradient(180deg, #0d0d0d 0%, #1a1a1a 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.05),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  border: 1px solid #0a0a0a;
+}
+
+.scan-beam {
+  position: absolute;
+  width: 35px;
+  height: 100%;
+  background: linear-gradient(to right, transparent, #7C3AED, transparent);
+  opacity: 0;
+  z-index: 3;
+}
+
+.printer-body {
+  width: 240px;
+  height: 65px;
+  background: linear-gradient(135deg, #1f1f1f 0%, #2e2e2e 50%, #252525 100%);
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0px rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.printer-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  background: #7C3AED;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #7C3AED;
+  animation: pulse-led 2s infinite;
+}
+
+@keyframes pulse-led {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+/* Responsive Step 2 */
+@media(max-width: 768px) {
+  .step2-container {
+    flex-direction: column;
+    gap: 30px;
+    min-height: auto;
+    padding: 30px;
+  }
+  
+  .step2-left {
+    flex: 1 1 100%;
+  }
+  
+  .step2-right {
+    flex: 1 1 100%;
+    height: 280px;
+  }
+}
+
+/* ================= STEP 3 ANIMATION ================= */
+
+/* Step 3 Container */
+.step3-container {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(44, 34, 94, 0.07);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  transition: box-shadow 0.25s, transform 0.25s;
+  min-height: 330px;
+}
+
+.step3-container:hover {
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.10), 0 8px 32px rgba(44, 34, 94, 0.13);
+  transform: translateY(-6px) scale(1.025);
+}
+
+.step3-left {
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step3-left h3 {
+  font-size: 1.3rem;
+  color: #1E1B4B;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+}
+
+.step3-left p {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.step3-right {
+  flex: 0 0 60%;
+  position: relative;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Results Analytics Card */
+.results-section {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.results-card {
+  background: linear-gradient(135deg, #F3E8FF, #EDE9FE);
+  border-radius: 16px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.15);
+  color: #2E1065;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease;
+  width: 100%;
+  max-width: 260px;
+}
+
+.score-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 12px auto;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(124, 58, 237, 0.2);
+  stroke-width: 7;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #7C3AED;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 377;
+  stroke-dashoffset: 377;
+}
+
+.score-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #7C3AED;
+  z-index: 5;
+}
+
+.result-title {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2E1065;
+  letter-spacing: -0.2px;
+}
+
+.metrics {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metric-card {
+  background: rgba(124, 58, 237, 0.08);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  color: #2E1065;
+}
+
+/* Responsive Step 3 */
+@media(max-width: 768px) {
+  .step3-container {
+    flex-direction: column;
+    gap: 30px;
+    min-height: auto;
+    padding: 30px;
+  }
+  
+  .step3-left {
+    flex: 1 1 100%;
+  }
+  
+  .step3-right {
+    flex: 1 1 100%;
+    height: 320px;
+  }
+}
+
+/* ================= FINAL CTA SECTION ================= */
+.final-cta-section {
+  background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+  padding: 56px 0 48px 0;
+  text-align: center;
+}
+
+.final-cta-section h2, .final-cta-section p {
+  color: #fff;
+}
+
+.final-cta-section h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.final-cta-section p {
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+}
+
+.final-cta-section .cta-btn {
+  background: #7C3AED;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 38px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 24px;
+  box-shadow: 0 2px 12px rgba(44, 34, 94, 0.10);
+  transition: box-shadow 0.25s, filter 0.25s;
+  cursor: pointer;
+}
+
+.final-cta-section .cta-btn:hover {
+  box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.13), 0 8px 32px rgba(44, 34, 94, 0.13);
+  filter: brightness(1.08);
+}
+
+/* Success message styles */
+.upload-success {
+  font-size: 14px;
+  color: #176a3b;
+  font-weight: 600;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.upload-success-filename {
+  font-size: 13px;
+  color: #176a3b;
+  font-weight: 500;
+  margin-top: 2px;
+  text-align: center;
+}
+
+/* ================= CAROUSEL ================= */
+.hero-right{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel {
+  width: 100%;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  perspective: 1000px;
+  margin-bottom: 20px;
+}
+
+.carousel-card {
+  position: absolute;
+  width: 220px;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(75, 63, 143, 0.25);
+  transition: all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: #f5f5f5;
+}
+
+.carousel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.center {
+  transform: translateX(0) scale(1) rotateY(0deg);
+  z-index: 3;
+  opacity: 1;
+}
+
+.left {
+  transform: translateX(-200px) scale(0.82) rotateY(20deg);
+  opacity: 1;
+  z-index: 1;
+}
+
+.right {
+  transform: translateX(200px) scale(0.82) rotateY(-20deg);
+  opacity: 1;
+  z-index: 1;
+}
+
+.carousel-tagline{
+  text-align:center;
+  font-size:14px;
+  letter-spacing:2px;
+  color:#A78BFA;
+  font-weight: 600;
+}
+
+/* ================= FORM STYLES ================= */
+#analyze-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.analyze-btn {
+  background: linear-gradient(135deg, #D4C5F9 0%, #C4B5FD 100%);
+  color: #5B21B6;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 197, 249, 0.4);
+}
+
+.analyze-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(196, 181, 253, 0.5);
+  background: linear-gradient(135deg, #C4B5FD 0%, #B4A5ED 100%);
+}
+
+.analyze-btn:active {
+  transform: translateY(0);
+}
+
+.analyze-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Flash messages */
+.flash-messages {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 4px solid #EF4444;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  color: #DC2626;
+  font-weight: 500;
+}
+
+/* ================= LOADING OVERLAY ================= */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 3, 50, 0.95);
+  display: none !important;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 30px;
+  z-index: 99999 !important;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.loading-overlay.active {
+  display: flex !important;
+  opacity: 1;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loading-spinner {
+  width: 80px;
+  height: 80px;
+  border: 4px solid rgba(124, 58, 237, 0.2);
+  border-top: 4px solid #7C3AED;
+  border-right: 4px solid #A78BFA;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+  animation: pulse-text 2s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.loading-subtext {
+  font-size: 1rem;
+  color: #C4B5FD;
+  font-weight: 500;
+  animation: slideUp 0.6s ease-in-out infinite;
+}
+
+@keyframes slideUp {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translateY(5px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= FOOTER SECTION ================= */
+.footer-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-top: 0;
+}
+
+footer {
+  background: #1B1742;
+  color: #E5E7EB;
+  padding: 80px 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-column h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #E5E7EB;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.5px;
+}
+
+.footer-column p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #D1D5DB;
+  margin: 0 0 15px 0;
+}
+
+.footer-column a {
+  color: #D1D5DB;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  display: inline-block;
+  margin-right: 15px;
+}
+
+.footer-column a:hover {
+  color: #7C3AED;
+}
+
+.social-links {
+  margin-top: 20px;
+}
+
+.social-links a {
+  margin-right: 20px;
+  margin-bottom: 10px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-info p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #D1D5DB;
+}
+
+.contact-info a {
+  margin-right: 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 30px;
+  text-align: center;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+/* Responsive Footer */
+@media(max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  footer {
+    padding: 60px 24px;
+  }
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+  
+  .hero-left {
+    padding-right: 0;
+    margin-bottom: 40px;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .carousel {
+    height: 300px;
+  }
+  
+  .brand-section {
+    padding: 0 20px;
+  }
+  
+  .step1-container,
+  .step2-container,
+  .step3-container {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BRAND SECTION -->
+<section class="brand-section">
+  <h1 class="brand-title">HireSense</h1>
+</section>
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div style="max-width: 1200px; margin: 20px auto 0; padding: 0 40px;">
+      <div class="flash-messages">
+        {% for msg in messages %}
+          <p style="margin: 0; font-size: 0.95rem;">{{ msg }}</p>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Analyze Your Resume & Discover Your Best Job Role</h1>
+    <p>AI-powered resume analysis, skill matching and job recommendations to help you get hired smarter.</p>
+    <form id="analyze-form" action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+      <div class="upload-box">
+        <input type="file" id="resumeUpload" name="resume" style="display:none;" accept=".pdf,.docx,.txt" />
+        <label for="resumeUpload">Drag & Drop Resume Here</label>
+      </div>
+      <button class="analyze-btn" type="submit">Analyze Resume</button>
+    </form>
+  </div>
+  
+  <div class="hero-right">
+    <div class="carousel">
+      <div class="carousel-card center">
+        <img src="https://cdni.iconscout.com/illustration/premium/thumb/analyze-business-illustration-svg-download-png-5122215.png" alt="Analyze">
+      </div>
+      <div class="carousel-card left">
+        <img src="{{ url_for('static', filename='images/Match.png') }}" alt="Match">
+      </div>
+      <div class="carousel-card right">
+        <img src="https://static.vecteezy.com/system/resources/previews/038/567/950/non_2x/you-re-hired-new-employee-concept-manager-shaking-hands-with-new-employee-person-found-a-new-job-vector.jpg" alt="Get Hired">
+      </div>
+    </div>
+    <p class="carousel-tagline">Analyse. Match. Get Hired</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS STRIP -->
+<section class="how-it-works-strip">
+  <h2>How It Works</h2>
+</section>
+
+<!-- STEPS SECTION -->
+<section class="steps-section-bg">
+  <div style="max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column; gap: 30px;">
+    <!-- STEP 1 WITH PREMIUM ANIMATION -->
+    <div class="step1-container">
+      <div class="step1-left">
+        <h3>Step 1: Upload Resume</h3>
+        <p>Simply drag and drop your resume (PDF, DOCX or TXT). Our system instantly extracts your skills and experience.</p>
+      </div>
+      <div class="step1-right">
+        <section class="step1-section">
+          <div class="animation-wrapper">
+            <div class="pdf-file" id="pdfFile">
+              <div class="pdf-top">PDF</div>
+              <div class="pdf-body">Resume.pdf</div>
+            </div>
+            <div class="monitor">
+              <div class="monitor-screen">
+                <div class="upload-box" id="uploadBox">
+                  <span id="uploadText">Upload your resume here</span>
+                  <span id="successIcon" class="success-icon">✔</span>
+                </div>
+              </div>
+              <div class="monitor-stand"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    
+    <!-- STEP 2 - AI ANALYSIS WITH PRINTER ANIMATION -->
+    <div class="step2-container">
+      <div class="step2-left">
+        <section class="analysis-section">
+          <!-- Resume Above Printer -->
+          <div class="resume" id="resumeTop">
+            <!-- Resume Header -->
+            <div class="resume-header">
+              <div class="resume-name">Aarav Mehta</div>
+              <div class="resume-title">Software Developer</div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="resume-divider"></div>
+            
+            <!-- Resume Content -->
+            <div class="resume-body">
+              <!-- Left Column -->
+              <div class="resume-left">
+                <div class="resume-section-title">Skills</div>
+                <div class="skill-item">
+                  <div class="skill-label">JavaScript</div>
+                  <div class="skill-bar" style="width: 85%; background: #7C3AED;"></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-label">React.js</div>
+                  <div class="skill-bar" style="width: 90%; background: #06B6D4;"></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-label">Node.js</div>
+                  <div class="skill-bar" style="width: 80%; background: #0EA5E9;"></div>
+                </div>
+                
+                <div class="resume-section-title">Contact</div>
+                <div class="contact-line">+91 98765 43210</div>
+                <div class="contact-line">Mumbai, India</div>
+              </div>
+              
+              <!-- Right Column -->
+              <div class="resume-right">
+                <div class="resume-section-title">Summary</div>
+                <div class="resume-text-line"></div>
+                <div class="resume-text-line short"></div>
+                
+                <div class="resume-section-title">Experience</div>
+                <div class="resume-job">Software Developer</div>
+                <div class="resume-company">TechNova Solutions | 2022-Present</div>
+                <div class="resume-text-line"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Printer -->
+          <div class="printer">
+            <div class="printer-top"></div>
+            <div class="printer-slot">
+              <div class="scan-beam"></div>
+            </div>
+            <div class="printer-body">
+              <div class="led"></div>
+            </div>
+          </div>
+
+          <!-- Output Resume -->
+          <div class="resume output" id="resumeBottom">
+            <!-- Resume Header -->
+            <div class="resume-header">
+              <div class="resume-name">Aarav Mehta</div>
+              <div class="resume-title">Software Developer</div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="resume-divider"></div>
+            
+            <!-- Resume Content -->
+            <div class="resume-body">
+              <!-- Left Column -->
+              <div class="resume-left">
+                <div class="resume-section-title">Skills</div>
+                <div class="skill-item">
+                  <div class="skill-label highlight-text">JavaScript</div>
+                  <div class="skill-bar highlight-bar" style="width: 85%; background: #C4B5FD;"></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-label highlight-text">React.js</div>
+                  <div class="skill-bar highlight-bar" style="width: 90%; background: #C4B5FD;"></div>
+                </div>
+              </div>
+              
+              <!-- Right Column -->
+              <div class="resume-right">
+                <div class="resume-section-title">Match Score</div>
+                <div class="match-score">85%+</div>
+              </div>
+            </div>
+            
+            <!-- Stamp -->
+            <div class="stamp">AI Analysis Complete</div>
+          </div>
+        </section>
+      </div>
+      <div class="step2-right">
+        <h3>Step 2: AI Analysis</h3>
+        <p>Advanced algorithms analyze your skills, match job roles and identify missing competencies for career growth.</p>
+      </div>
+    </div>
+    
+    <!-- STEP 3 - GET RESULTS WITH ANALYTICS ANIMATION -->
+    <div class="step3-container">
+      <div class="step3-left">
+        <h3>Step 3: Get Results</h3>
+        <p>Receive job recommendations, eligibility scores and personalized insights instantly.</p>
+      </div>
+      <div class="step3-right">
+        <section class="results-section">
+          <div class="results-card" id="resultsCard">
+            <div class="score-wrapper">
+              <svg class="progress-ring" width="120" height="120">
+                <circle class="ring-bg" cx="60" cy="60" r="50"/>
+                <circle class="ring-progress" cx="60" cy="60" r="50"/>
+              </svg>
+              <div class="score-number" id="scoreNumber">0%</div>
+            </div>
+
+            <h3 class="result-title">Strong Role Match</h3>
+
+            <div class="metrics">
+              <div class="metric-card">Skill Match: <span id="skillMatch">0%</span></div>
+              <div class="metric-card">Market Demand: High</div>
+              <div class="metric-card">Interview Readiness: <span id="interviewScore">0%</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <div class="footer-container">
+    <!-- Left Column: About Us -->
+    <div class="footer-column">
+      <h3>About Us</h3>
+      <p>HireSense is an AI-powered resume intelligence platform built to bridge the gap between talent and opportunity.</p>
+      <p>We help candidates understand their true career fit through data-driven skill analysis and job matching.</p>
+      <p>Our system provides actionable insights, interview preparation, and personalized recommendations.</p>
+      <p>Built with precision and purpose, HireSense empowers smarter career decisions.</p>
+    </div>
+
+    <!-- Center Column: Why Trust Us -->
+    <div class="footer-column">
+      <h3>Why Trust Us</h3>
+      <p>Our analysis is based on structured skill matching and real-world job role data — not generic advice.</p>
+      <p>We focus on accuracy, transparency, and meaningful insights that improve real hiring outcomes.</p>
+    </div>
+
+    <!-- Right Column: Contact -->
+    <div class="footer-column">
+      <h3>Contact</h3>
+      <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:support@hiresense.ai">support@hiresense.ai</a></p>
+        <p><strong>Location:</strong> Mumbai, India</p>
+        <div class="social-links">
+          <a href="#" target="_blank" title="LinkedIn">LinkedIn</a>
+          <a href="#" target="_blank" title="Twitter">Twitter</a>
+          <a href="#" target="_blank" title="Instagram">Instagram</a>
+          <a href="mailto:support@hiresense.ai">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    © 2026 HireSense. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// Carousel rotation
+let currentIndex = 0;
+const cards = document.querySelectorAll('.carousel-card');
+
+if (cards.length > 0) {
+  setInterval(() => {
+    cards.forEach((card, idx) => {
+      card.classList.remove('left', 'center', 'right');
+      const position = (idx - currentIndex + cards.length) % cards.length;
+      if (position === 0) card.classList.add('center');
+      else if (position === 1) card.classList.add('right');
+      else card.classList.add('left');
+    });
+    currentIndex = (currentIndex + 1) % cards.length;
+  }, 3000);
+}
+
+// Resume upload handling - MODIFIED FOR BACKEND COMPATIBILITY
+const uploadBox = document.querySelector('.upload-box');
+const fileInput = document.getElementById('resumeUpload');
+
+if (uploadBox && fileInput) {
+  uploadBox.addEventListener('click', () => fileInput.click());
+  uploadBox.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadBox.style.borderColor = '#7C3AED';
+  });
+  uploadBox.addEventListener('dragleave', () => {
+    uploadBox.style.borderColor = '#7C3AED';
+  });
+  uploadBox.addEventListener('drop', (e) => {
+    e.preventDefault();
+    if (e.dataTransfer.files.length > 0) {
+      fileInput.files = e.dataTransfer.files;
+      uploadBox.classList.add('active');
+      const label = uploadBox.querySelector('label');
+      if (label) {
+        label.textContent = e.dataTransfer.files[0].name;
+      }
+    }
+  });
+  
+  // Update when file is selected via click
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+      uploadBox.classList.add('active');
+      const label = uploadBox.querySelector('label');
+      if (label) {
+        label.textContent = fileInput.files[0].name;
+      }
+    }
+  });
+}
+
+// SMOOTH STEP 1 ANIMATION – HireSense (Optimized)
+function createStep1Animation() {
+  const pdf = document.getElementById("pdfFile");
+  const uploadBox = document.getElementById("uploadBox");
+  const uploadText = document.getElementById("uploadText");
+  const successIcon = document.getElementById("successIcon");
+
+  if (!pdf || !uploadBox || !uploadText || !successIcon) return;
+
+  // GPU Optimization
+  gsap.set([pdf, uploadBox], {
+    force3D: true,
+    willChange: "transform, opacity, box-shadow, border-color"
+  });
+
+  const tl = gsap.timeline({
+    repeat: -1,
+    repeatDelay: 1,
+    defaults: { ease: "power2.inOut" }
+  });
+
+  // Fly PDF into upload box
+  tl.to(pdf, {
+    x: 240,
+    y: -50,
+    scale: 0.75,
+    rotation: 8,
+    duration: 1.5,
+    ease: "power2.inOut"
+  });
+
+  // Apply active state to upload box
+  tl.to(uploadBox, {
+    className: "upload-box active",
+    duration: 0.3
+  }, "-=0.4");
+
+  // Fade out PDF
+  tl.to(pdf, {
+    opacity: 0,
+    scale: 0.7,
+    duration: 0.6,
+    ease: "power2.in"
+  });
+
+  // Show success state
+  tl.call(() => {
+    uploadText.innerText = "Upload Successful";
+    successIcon.style.display = "inline";
+  });
+
+  // Hold success state
+  tl.to({}, { duration: 1.2 });
+
+  // Reset for next cycle
+  tl.call(() => {
+    uploadText.innerText = "Upload your resume here";
+    successIcon.style.display = "none";
+    uploadBox.classList.remove("active");
+  });
+
+  // Restore PDF to initial state
+  tl.to(pdf, {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    rotation: 0,
+    duration: 0.5,
+    ease: "power2.out"
+  });
+}
+
+if (typeof gsap !== "undefined") {
+  // Track which animations have been triggered
+  let step1Triggered = false;
+  let step2Triggered = false;
+  let step3Triggered = false;
+
+  // Intersection Observer for scroll-triggered animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const element = entry.target;
+
+        // Trigger Step 1 animation
+        if (element.classList.contains('step1-container') && !step1Triggered) {
+          step1Triggered = true;
+          createStep1Animation();
+        }
+
+        // Trigger Step 2 animation
+        if (element.classList.contains('step2-container') && !step2Triggered) {
+          step2Triggered = true;
+          createStep2Animation();
+        }
+
+        // Trigger Step 3 animation
+        if (element.classList.contains('step3-container') && !step3Triggered) {
+          step3Triggered = true;
+          createStep3Animation();
+        }
+      }
+    });
+  }, {
+    threshold: 0.3 // Trigger when 30% of element is visible
+  });
+
+  // Observe all step containers
+  const step1 = document.querySelector('.step1-container');
+  const step2 = document.querySelector('.step2-container');
+  const step3 = document.querySelector('.step3-container');
+
+  if (step1) observer.observe(step1);
+  if (step2) observer.observe(step2);
+  if (step3) observer.observe(step3);
+}
+
+// STEP 2 - AI ANALYSIS ANIMATION
+function createStep2Animation() {
+  const resumeTop = document.getElementById("resumeTop");
+  const resumeBottom = document.getElementById("resumeBottom");
+  const scanBeam = document.querySelector(".scan-beam");
+  const stamp = document.querySelector(".stamp");
+  const printerSlot = document.querySelector(".printer-slot");
+
+  if (!resumeTop || !resumeBottom || !scanBeam || !stamp) return;
+
+  // GPU Optimization
+  gsap.set([resumeTop, resumeBottom, scanBeam, stamp], {
+    force3D: true,
+    willChange: "transform, opacity"
+  });
+
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2 });
+
+  // 1️⃣ IDLE - Gentle float at top
+  tl.to(resumeTop, { y: -6, duration: 0.8, ease: "sine.inOut" })
+    .to(resumeTop, { y: 0, duration: 0.8, ease: "sine.inOut" })
+
+  // 2️⃣ PULL INTO PRINTER - Slow mechanical movement
+    .to(resumeTop, { 
+      y: 90, 
+      duration: 1.5, 
+      ease: "power1.in"
+    }, "-=0.15")
+
+  // 3️⃣ SCAN PHASE - Purple beam sweeps twice
+    .to(scanBeam, { opacity: 1, duration: 0.12 })
+    .fromTo(scanBeam, { x: -40 }, { x: 220, duration: 0.6, ease: "power1.inOut" })
+    .fromTo(scanBeam, { x: -40 }, { x: 220, duration: 0.6, ease: "power1.inOut" })
+    .to(scanBeam, { opacity: 0, duration: 0.12 })
+
+  // 4️⃣ HIDE TOP RESUME
+    .to(resumeTop, { opacity: 0, duration: 0.3 })
+
+  // 5️⃣ OUTPUT RESUME EXITS FROM BOTTOM - Smooth slide out with bounce
+    .to(resumeBottom, {
+      opacity: 1,
+      y: -120,
+      duration: 0.4,
+      ease: "power2.out"
+    }, "+=0.15")
+
+    // Slight bounce at end
+    .to(resumeBottom, {
+      y: -130,
+      duration: 0.25,
+      ease: "back.out"
+    }, "-=0.05")
+
+  // 6️⃣ STAMP ANIMATION - Scale, rotate, move up, bounce
+    .to(stamp, {
+      opacity: 1,
+      scale: 1,
+      rotation: 0,
+      y: 40,
+      duration: 0.4,
+      ease: "back.out"
+    }, "-=0.25")
+
+    // Stamp bounce
+    .to(stamp, {
+      y: 30,
+      duration: 0.2,
+      ease: "back.out"
+    }, "-=0.1")
+
+  // 7️⃣ HOLD - Display finished resume
+    .to({}, { duration: 1.2 })
+
+  // 8️⃣ RESET
+    .to([resumeBottom, stamp], { opacity: 0, y: 0, rotation: -5, scale: 0.7, duration: 0.3 }, "-=0.15")
+    .to(resumeTop, { opacity: 1, y: 0, duration: 0.3 }, "-=0.3");
+}
+
+// STEP 3 - GET RESULTS ANIMATION
+// STEP 3 - GET RESULTS ANIMATION
+function createStep3Animation() {
+  const progressCircle = document.querySelector(".ring-progress");
+  const scoreNumber = document.getElementById("scoreNumber");
+  const skillMatch = document.getElementById("skillMatch");
+  const interviewScore = document.getElementById("interviewScore");
+  const resultsCard = document.getElementById("resultsCard");
+
+  if (!progressCircle || !scoreNumber || !resultsCard) return;
+
+  const radius = 50;
+  const circumference = 2 * Math.PI * radius;
+  progressCircle.style.strokeDasharray = circumference;
+  progressCircle.style.strokeDashoffset = circumference;
+
+  // GPU Optimization
+  gsap.set([progressCircle, scoreNumber, skillMatch, interviewScore], {
+    force3D: true,
+    willChange: "transform, opacity, stroke-dashoffset"
+  });
+
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 2 });
+
+  // Random scores between 78-92%
+  const randomScore = Math.floor(Math.random() * (92 - 78 + 1)) + 78;
+  const randomInterview = Math.floor(Math.random() * (90 - 75 + 1)) + 75;
+  const offset = circumference - (randomScore / 100) * circumference;
+
+  // 1️⃣ CARD FADE IN
+  tl.from(resultsCard, {
+    opacity: 0,
+    y: 20,
+    duration: 0.6,
+    ease: "power2.out"
+  }, 0)
+
+  // 2️⃣ PROGRESS RING ANIMATES
+  .to(progressCircle, {
+    strokeDashoffset: offset,
+    duration: 1.5,
+    ease: "power2.out"
+  }, 0.3)
+
+  // 3️⃣ SCORE COUNTS UP
+  .to(scoreNumber, {
+    innerText: randomScore + "%",
+    duration: 1.5,
+    snap: { innerText: 1 },
+    ease: "power2.out"
+  }, 0.3)
+
+  // 4️⃣ SKILL MATCH COUNTS UP
+  .to(skillMatch, {
+    innerText: randomScore + "%",
+    duration: 1.5,
+    snap: { innerText: 1 },
+    ease: "power2.out"
+  }, 0.3)
+
+  // 5️⃣ INTERVIEW SCORE COUNTS UP
+  .to(interviewScore, {
+    innerText: randomInterview + "%",
+    duration: 1.5,
+    snap: { innerText: 1 },
+    ease: "power2.out"
+  }, 0.3)
+
+  // 6️⃣ METRIC CARDS SLIDE IN
+  .from(".metric-card", {
+    opacity: 0,
+    y: 15,
+    stagger: 0.15,
+    duration: 0.7,
+    ease: "power2.out"
+  }, 0.5)
+
+  // 7️⃣ GLOW PULSE
+  .to(resultsCard, {
+    boxShadow: "0 0 35px rgba(124, 58, 237, 0.4)",
+    duration: 0.7,
+    ease: "power2.inOut"
+  }, 1.8)
+
+  .to(resultsCard, {
+    boxShadow: "0 10px 30px rgba(124, 58, 237, 0.15)",
+    duration: 0.7,
+    ease: "power2.inOut"
+  })
+
+  // 8️⃣ RESET
+  .set(progressCircle, { strokeDashoffset: circumference })
+  .set(scoreNumber, { innerText: "0%" })
+  .set(skillMatch, { innerText: "0%" })
+  .set(interviewScore, { innerText: "0%" });
+}
+
+// Subtle 3D tilt on mouse move
+const resultsCard = document.getElementById("resultsCard");
+if (resultsCard) {
+  resultsCard.addEventListener("mousemove", (e) => {
+    const rect = resultsCard.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const rotateY = (x / rect.width - 0.5) * 5;
+    const rotateX = (y / rect.height - 0.5) * -5;
+
+    resultsCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  resultsCard.addEventListener("mouseleave", () => {
+    resultsCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+}
+
+if (typeof gsap !== "undefined") {
+  createStep3Animation();
+}
+
+// LOADING OVERLAY ANIMATION
+document.addEventListener('DOMContentLoaded', function() {
+  const analyzeForm = document.getElementById('analyze-form');
+  const loadingOverlay = document.querySelector('.loading-overlay');
+
+  if (analyzeForm && loadingOverlay) {
+    analyzeForm.addEventListener('submit', function(e) {
+      const fileInput = document.getElementById('resumeUpload');
+      
+      // Only show loading if a file is selected
+      if (fileInput && fileInput.files.length > 0) {
+        e.preventDefault();
+        console.log('File selected, showing loading overlay');
+        
+        // Show loading overlay with forced display
+        loadingOverlay.style.display = 'flex';
+        loadingOverlay.classList.add('active');
+        
+        // Disable button to prevent double submission
+        const submitBtn = analyzeForm.querySelector('.analyze-btn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+        }
+        
+        // Add smooth scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Submit form after delay to ensure overlay is visible
+        setTimeout(() => {
+          analyzeForm.submit();
+        }, 500);
+      } else {
+        console.log('No file selected');
+      }
+    });
+  } else {
+    console.log('Form or overlay not found', { form: analyzeForm, overlay: loadingOverlay });
+  }
+});
+
+</script>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Analyzing Your Resume...</div>
+  <div class="loading-subtext">AI is processing your skills & experience</div>
+</div>
+
+</body>
+</html>

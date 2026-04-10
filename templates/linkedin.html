@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Listings - {{ selected_role }}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f3efff, #e6fffb);
+    padding: 30px 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(124, 58, 237, 0.2);
+}
+
+.header-info h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 5px;
+}
+
+.header-info p {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.back-btn {
+    background: linear-gradient(135deg, #7C3AED, #0891B2);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+/* JOB CARD */
+.job-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardFadeIn 0.6s ease forwards;
+}
+
+@keyframes cardFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.job-card:nth-child(1) { animation-delay: 0.1s; }
+.job-card:nth-child(2) { animation-delay: 0.2s; }
+.job-card:nth-child(3) { animation-delay: 0.3s; }
+.job-card:nth-child(4) { animation-delay: 0.4s; }
+.job-card:nth-child(5) { animation-delay: 0.5s; }
+.job-card:nth-child(6) { animation-delay: 0.6s; }
+
+.job-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.15);
+    border-color: rgba(124, 58, 237, 0.25);
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.job-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: #1F2937;
+    flex: 1;
+}
+
+.job-badge {
+    background: linear-gradient(135deg, #7C3AED, #0891B2);
+    color: white;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.job-company {
+    color: #7C3AED;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.job-location {
+    font-size: 12px;
+    color: #6B7280;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.job-description {
+    background: #F9FAFB;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    border-left: 3px solid #0891B2;
+}
+
+.job-salary {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(8, 145, 178, 0.1));
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #1F2937;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.job-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.skill-tag {
+    background: #E8E5FF;
+    color: #6D28D9;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.apply-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #7C3AED, #0891B2);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6B7280;
+}
+
+.empty-state i {
+    font-size: 48px;
+    color: #D1D5DB;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.empty-state h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1F2937;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    color: #6B7280;
+}
+
+.load-more-btn {
+    display: block;
+    margin: 40px auto;
+    padding: 12px 30px;
+    border: 2px solid #7C3AED;
+    background: white;
+    color: #7C3AED;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+    background: #7C3AED;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.location-tag {
+    display: inline-block;
+    background: rgba(124, 58, 237, 0.1);
+    color: #7C3AED;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    border: 1px dashed rgba(124, 58, 237, 0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-section">
+        <div class="header-info">
+            <h1>💼 Job Opportunities</h1>
+            <p>Real positions matched for {{ selected_role }}{% if user_location %} in {{ user_location }}{% endif %}</p>
+        </div>
+        <button class="back-btn" onclick="window.location.href='{{ url_for('result') }}'">← Back to Results</button>
+    </div>
+
+    {% if job_search_results and job_search_results.status == 'success' and job_search_results.jobs %}
+    
+    <div class="job-grid">
+        {% for job in job_search_results.jobs %}
+        <div class="job-card">
+            <div class="job-header">
+                <div class="job-title">{{ job.job_title }}</div>
+                <span class="job-badge">{{ job.job_employment_type or 'Full-time' }}</span>
+            </div>
+            
+            <div class="job-company">{{ job.employer_name }}</div>
+            
+            <div class="job-location">
+                📍 {{ job.job_location or job.job_country or 'Remote' }}
+            </div>
+            
+            {% if job.job_description %}
+            <div class="job-description">
+                {{ job.job_description[:200] }}{% if job.job_description|length > 200 %}...{% endif %}
+            </div>
+            {% endif %}
+            
+            {% if job.job_salary %}
+            <div class="job-salary">
+                💰 {{ job.job_salary.min | int }}-{{ job.job_salary.max | int }} 
+                {{ job.job_salary.currency }} / {{ job.job_salary.period | lower }}
+            </div>
+            {% endif %}
+            
+            {% if job.job_required_skills %}
+            <div class="job-skills">
+                {% for skill in job.job_required_skills[:4] %}
+                <span class="skill-tag">{{ skill }}</span>
+                {% endfor %}
+                {% if job.job_required_skills|length > 4 %}
+                <span class="skill-tag">+{{ job.job_required_skills|length - 4 }} more</span>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            {% if job.apply_link %}
+            <a href="{{ job.apply_link }}" target="_blank" class="apply-btn">
+                Apply Now →
+            </a>
+            {% else %}
+            <button class="apply-btn" onclick="alert('Apply link not available for this job.')">
+                Apply Now →
+            </button>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    {% elif job_search_results and job_search_results.status == 'success' %}
+    
+    <div class="no-results">
+        <i class="fas fa-briefcase"></i>
+        <h2>No jobs found</h2>
+        <p>We couldn't find any jobs matching your profile. Try adjusting your filters or check back later.</p>
+    </div>
+
+    {% else %}
+
+    <div class="no-results">
+        <i class="fas fa-exclamation-circle"></i>
+        <h2>Unable to load jobs</h2>
+        <p>{{ job_search_results.error_message if job_search_results else 'No job data available. Please upload a resume first.' }}</p>
+        <button class="back-btn" onclick="window.location.href='{{ url_for('result') }}'" style="margin-top: 20px;">
+            ← Back to Results
+        </button>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
